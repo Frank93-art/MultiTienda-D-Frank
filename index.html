@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MultiTienda D'Frank - Catálogo</title>
+
+  <!-- Open Graph / WhatsApp / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_SV" />
+  <meta property="og:site_name" content="MultiTienda D'Frank" />
+  <meta property="og:title" content="MultiTienda D'Frank — Catálogo por rubros en El Salvador" />
+  <meta property="og:description" content="Tecnología importada y productos seleccionados. Consulta disponibilidad y pide directo por WhatsApp al 6994-3023." />
+  <meta property="og:url" content="https://Frank93-art.github.io/MultiTiendaD-Frank/" />
+  <meta property="og:image" content="https://Frank93-art.github.io/MultiTiendaD-Frank/img/productos/P001-1.jpeg" />
+  <meta property="og:image:alt" content="Catálogo de MultiTienda D'Frank" />
+
+  <!-- Twitter / Tarjetas genéricas -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MultiTienda D'Frank — Catálogo" />
+  <meta name="twitter:description" content="Catálogo por rubros con envíos seguros en El Salvador. Pedidos por WhatsApp." />
+  <meta name="twitter:image" content="https://Frank93-art.github.io/MultiTiendaD-Frank/img/productos/P001-1.jpeg" />
+
+  <style>
+    :root {
+      --azul-oscuro: #0A1F44;
+      --azul-cobalto: #0047AB;
+      --verde: #009B5A;
+      --fondo: #F4F7FA;
+      --blanco: #FFFFFF;
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--fondo);
+      color: var(--azul-oscuro);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      padding: 1.2rem;
+      text-align: center;
+      border-bottom: 4px solid var(--verde);
+    }
+    header h1 { margin: 0; font-size: 1.6rem; }
+    header p { margin: 0.3rem 0 0; font-size: 0.9rem; color: #CBD5E1; }
+
+    .controles {
+      max-width: 1100px;
+      margin: 1rem auto;
+      padding: 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+    }
+    input, select {
+      padding: 0.7rem 1rem;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+      max-width: 300px;
+    }
+    .grid {
+      max-width: 1100px;
+      margin: 1rem auto 3rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+    .card {
+      background: var(--blanco);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #E2E8F0;
+    }
+    .galeria {
+      position: relative;
+      background: #E2E8F0;
+    }
+    .galeria img.foto-principal {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+    .nav-foto {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(10, 31, 68, 0.72);
+      color: #fff;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .nav-foto.prev { left: 8px; }
+    .nav-foto.next { right: 8px; }
+    .thumbs {
+      display: flex;
+      gap: 4px;
+      padding: 6px;
+      background: #F8FAFC;
+      border-top: 1px solid #E2E8F0;
+      justify-content: center;
+      min-height: 44px;
+    }
+    .thumbs img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+      opacity: 0.6;
+      border: 2px solid transparent;
+    }
+    .thumbs img.activa {
+      opacity: 1;
+      border-color: var(--azul-cobalto);
+    }
+    .card-body {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .badges {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+    .badge-rubro { background: #E0E7FF; color: var(--azul-cobalto); padding: 2px 8px; border-radius: 12px; }
+    .badge-origen { background: #F1F5F9; color: #475569; padding: 2px 8px; border-radius: 12px; }
+    .card h3 { margin: 0.3rem 0; font-size: 1.1rem; }
+    .card p { font-size: 0.85rem; color: #475569; margin: 0 0 0.8rem; flex: 1; }
+    .precio { font-size: 1.3rem; font-weight: bold; color: var(--azul-cobalto); margin-bottom: 0.8rem; }
+    .btn-wa {
+      display: block;
+      text-align: center;
+      background: var(--verde);
+      color: var(--blanco);
+      text-decoration: none;
+      padding: 0.7rem;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .btn-wa:hover { background: #007E49; }
+    .agotado {
+      background: #94A3B8;
+      pointer-events: none;
+    }
+
+    /* Modal para ampliar foto */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      gap: 1rem;
+    }
+    .modal.abierto { display: flex; }
+    .modal img {
+      max-width: 82vw;
+      max-height: 85vh;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .modal-btn {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--azul-oscuro);
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 0.95rem;
+      font-weight: bold;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .modal-cerrar {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      font-size: 0.95rem;
+    }
+    .modal-contador {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #fff;
+      background: rgba(10, 31, 68, 0.85);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>MultiTienda D'Frank</h1>
+    <p>Catálogo por rubros • Envíos seguros en El Salvador</p>
+  </header>
+
+  <div class="controles">
+    <input type="text" id="buscador" placeholder="🔍 Buscar producto..." />
+    <select id="filtroRubro">
+      <option value="Todos">Todos los rubros</option>
+    </select>
+  </div>
+
+  <div class="grid" id="catalogo">
+    <p style="text-align:center; grid-column:1/-1;">Cargando productos...</p>
+  </div>
+
+  <div class="modal" id="modalFoto" onclick="cerrarModal()">
+    <button class="modal-cerrar modal-btn" type="button" onclick="cerrarModal()">Cerrar ✕</button>
+    <button class="modal-btn" type="button" onclick="moverModal(-1, event)">‹</button>
+    <img id="modalImg" src="" alt="Vista ampliada" onclick="event.stopPropagation()" />
+    <button class="modal-btn" type="button" onclick="moverModal(1, event)">›</button>
+    <div class="modal-contador" id="modalContador">1 / 1</div>
+  </div>
+
+  <script>
+    // 1. ENLACE CSV DE TU GOOGLE SHEETS
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTz-Go-TM-n4JBuR8A-KV516dVjNwLbKwFwyAnAVcfC22d3q0SmZeH5F1EtxVN0t5s2FqEgNbGutEiJ/pub?gid=0&single=true&output=csv";
+    // 2. TU NÚMERO DE WHATSAPP (con código de país 503 sin el +)
+    const WHATSAPP_NUM = "50369943023";
+    // 3. CARPETA BASE, EXTENSIÓN (.jpeg) Y TOPE POR PRODUCTO
+    const IMG_BASE_URL = "img/productos";
+    const IMG_EXT = ".jpeg";
+    const MAX_FOTOS = 4;
+    const FALLBACK_IMG = "https://via.placeholder.com/300x200?text=MultiTienda";
+
+    let productos = [];
+    let modalFotos = [];
+    let modalIdx = 0;
+
+    function parseCSV(texto) {
+      const filas = texto.trim().split(/\r?\n/).map(r => r.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/));
+      const cabeceras = filas[0].map(h => h.replace(/"/g, '').trim().toLowerCase());
+      return filas.slice(1).map(fila => {
+        let obj = {};
+        cabeceras.forEach((col, i) => {
+          obj[col] = (fila[i] || '').replace(/^"|"$/g, '').trim();
+        });
+        return obj;
+      }).filter(p => p.nombre);
+    }
+
+    function formatearPrecio(precio) {
+      const limpio = (precio || '').replace(/\$/g, '').trim();
+      return limpio ? `$${limpio}` : 'Consultar';
+    }
+
+    function obtenerFotos(p) {
+      const manuales = (p.imagen || '')
+        .split(/[|,]/)
+        .map(u => u.trim())
+        .filter(u => u.startsWith('http') || u.includes('/'));
+      if (manuales.length) return manuales.slice(0, MAX_FOTOS);
+
+      const sku = (p.sku || p.skun || p.kun || '').trim();
+      if (!sku) return [FALLBACK_IMG];
+
+      return Array.from({ length: MAX_FOTOS }, (_, i) => `${IMG_BASE_URL}/${sku}-${i + 1}${IMG_EXT}`);
+    }
+
+    function manejarErrorImagen(imgEl, cardIndex, idx, esPrincipal = false) {
+      const p = productos[cardIndex];
+      if (esPrincipal) {
+        imgEl.src = FALLBACK_IMG;
+      } else {
+        if (p && p._fotos) {
+          p._fotos[idx] = null;
+        }
+        imgEl.remove();
+      }
+    }
+
+    async function cargarCatalogo() {
+      try {
+        const res = await fetch(SHEET_CSV_URL);
+        if (!res.ok) throw new Error('Error al obtener el CSV');
+        const csv = await res.text();
+        productos = parseCSV(csv);
+        llenarFiltros();
+        mostrarProductos();
+      } catch (e) {
+        document.getElementById('catalogo').innerHTML =
+          '<p style="text-align:center; grid-column:1/-1; color:red;">No se pudo cargar el catálogo. Revisa el enlace CSV.</p>';
+      }
+    }
+
+    function llenarFiltros() {
+      const select = document.getElementById('filtroRubro');
+      const rubros = [...new Set(productos.map(p => p.rubro).filter(Boolean))];
+      rubros.forEach(r => {
+        const opt = document.createElement('option');
+        opt.value = r;
+        opt.textContent = r;
+        select.appendChild(opt);
+      });
+    }
+
+    function fotosValidas(cardIndex) {
+      return (productos[cardIndex]?._fotos || []).filter(Boolean);
+    }
+
+    function cambiarFoto(cardIndex, nuevaIdx) {
+      const fotos = fotosValidas(cardIndex);
+      if (!fotos.length) return;
+      const idx = (nuevaIdx + fotos.length) % fotos.length;
+      productos[cardIndex]._fotoActiva = idx;
+
+      const card = document.querySelector(`[data-card-index="${cardIndex}"]`);
+      if (!card) return;
+      const mainImg = card.querySelector('.foto-principal');
+      mainImg.src = fotos[idx];
+
+      card.querySelectorAll('.thumbs img').forEach((thumb, i) => {
+        thumb.classList.toggle('activa', i === idx);
+      });
+    }
+
+    function abrirModal(cardIndex, idx = 0) {
+      const fotos = fotosValidas(cardIndex);
+      modalFotos = fotos.length ? fotos : [FALLBACK_IMG];
+      modalIdx = Math.min(idx, modalFotos.length - 1);
+      actualizarModal();
+      document.getElementById('modalFoto').classList.add('abierto');
+    }
+
+    function actualizarModal() {
+      const img = document.getElementById('modalImg');
+      img.src = modalFotos[modalIdx] || FALLBACK_IMG;
+      document.getElementById('modalContador').textContent = `${modalIdx + 1} / ${modalFotos.length}`;
+    }
+
+    function moverModal(delta, e) {
+      if (e) e.stopPropagation();
+      if (!modalFotos.length) return;
+      modalIdx = (modalIdx + delta + modalFotos.length) % modalFotos.length;
+      actualizarModal();
+    }
+
+    function cerrarModal() {
+      document.getElementById('modalFoto').classList.remove('abierto');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('modalFoto');
+      if (!modal.classList.contains('abierto')) return;
+      if (e.key === 'Escape') cerrarModal();
+      if (e.key === 'ArrowLeft') moverModal(-1);
+      if (e.key === 'ArrowRight') moverModal(1);
+    });
+
+    function mostrarProductos() {
+      const texto = document.getElementById('buscador').value.toLowerCase();
+      const rubro = document.getElementById('filtroRubro').value;
+      const contenedor = document.getElementById('catalogo');
+
+      const filtrados = productos
+        .map((p, originalIndex) => ({ p, originalIndex }))
+        .filter(({ p }) => {
+          const coincideTexto = p.nombre.toLowerCase().includes(texto) || (p.descripcion || '').toLowerCase().includes(texto);
+          const coincideRubro = rubro === 'Todos' || p.rubro === rubro;
+          return coincideTexto && coincideRubro;
+        });
+
+      if (filtrados.length === 0) {
+        contenedor.innerHTML = '<p style="text-align:center; grid-column:1/-1;">No se encontraron productos.</p>';
+        return;
+      }
+
+      contenedor.innerHTML = filtrados.map(({ p, originalIndex }) => {
+        const fotos = obtenerFotos(p);
+        p._fotos = [...fotos];
+        const activa = p._fotoActiva || 0;
+
+        const esAgotado = (p.estado || '').toLowerCase() === 'agotado' || (p.estado || '').toLowerCase() === 'vendido';
+        const precioFinal = formatearPrecio(p.precio);
+        const msg = encodeURIComponent(`Hola MultiTienda D'Frank, me interesa: ${p.nombre} (${precioFinal}) - Rubro: ${p.rubro || 'General'}. ¿Está disponible?`);
+
+        const controlesGaleria = fotos.length > 1 ? `
+          <button class="nav-foto prev" type="button" onclick="cambiarFoto(${originalIndex}, (productos[${originalIndex}]._fotoActiva || 0) - 1)">‹</button>
+          <button class="nav-foto next" type="button" onclick="cambiarFoto(${originalIndex}, (productos[${originalIndex}]._fotoActiva || 0) + 1)">›</button>
+          <div class="thumbs">
+            ${fotos.map((url, i) => `
+              <img src="${url}" alt="${p.nombre} foto ${i + 1}" class="${i === activa ? 'activa' : ''}" onclick="cambiarFoto(${originalIndex}, ${i})" onerror="manejarErrorImagen(this, ${originalIndex}, ${i}, false)">
+            `).join('')}
+          </div>
+        ` : '';
+
+        return `
+          <div class="card" data-card-index="${originalIndex}">
+            <div class="galeria">
+              <img class="foto-principal" src="${fotos[activa]}" alt="${p.nombre}" onclick="abrirModal(${originalIndex}, productos[${originalIndex}]._fotoActiva || 0)" onerror="manejarErrorImagen(this, ${originalIndex}, ${activa}, true)">
+              ${controlesGaleria}
+            </div>
+            <div class="card-body">
+              <div class="badges">
+                <span class="badge-rubro">${p.rubro || 'General'}</span>
+                <span class="badge-origen">${p.origen || 'MultiTienda'}</span>
+              </div>
+              <h3>${p.nombre}</h3>
+              <p>${p.descripcion || ''}</p>
+              <div class="precio">${precioFinal}</div>
+              <a class="btn-wa ${esAgotado ? 'agotado' : ''}" href="${esAgotado ? '#' : `https://wa.me/${WHATSAPP_NUM}?text=${msg}`}" target="_blank">
+                ${esAgotado ? 'Agotado / Vendido' : 'Pedir por WhatsApp'}
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('buscador').addEventListener('input', mostrarProductos);
+    document.getElementById('filtroRubro').addEventListener('change', mostrarProductos);
+
+    cargarCatalogo();
+  </script>
+</body>
+</html>
